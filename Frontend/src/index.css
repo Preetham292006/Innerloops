@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #dfddd8;
+  border-radius: 10px;
+}
+
+.innerloop-glass {
+  background: rgba(249, 246, 242, 0.8);
+  backdrop-filter: blur(20px);
+}
+
+.otter-float {
+  filter: drop-shadow(0 10px 15px rgba(0, 101, 116, 0.1));
+}
