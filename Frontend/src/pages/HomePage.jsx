@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Footer from '../components/Footer'
-import { api } from '../api'
+import PreviewBanner from '../components/PreviewBanner'
+import { api, isPreviewMode, subscribePreviewMode } from '../api'
 
 const RIPPLE_STYLES = [
   { labelColor: 'text-secondary' },
@@ -15,8 +16,10 @@ export default function HomePage() {
   const [profileName, setProfileName] = useState('')
   const [starters, setStarters] = useState([])
   const [startersLoading, setStartersLoading] = useState(true)
+  const [previewMode, setPreviewMode] = useState(() => isPreviewMode())
 
   useEffect(() => {
+    const unsubscribe = subscribePreviewMode(setPreviewMode)
     api.getProfile()
       .then((p) => { if (p.name) setProfileName(p.name) })
       .catch(() => { })
@@ -25,6 +28,7 @@ export default function HomePage() {
       .then((data) => setStarters(data.starters ?? []))
       .catch(() => { })
       .finally(() => setStartersLoading(false))
+    return unsubscribe
   }, [])
 
   const handleStarterClick = (starterText) => {
@@ -36,6 +40,7 @@ export default function HomePage() {
   return (
     <div className="bg-surface text-on-surface min-h-screen flex flex-col">
       <main className="flex-grow pt-24 pb-12 px-6 max-w-7xl mx-auto w-full">
+        {previewMode && <PreviewBanner className="mb-6" />}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
           {/* Hero Section */}

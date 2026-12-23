@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import Footer from '../components/Footer'
-import { api } from '../api'
+import PreviewBanner from '../components/PreviewBanner'
+import { api, isPreviewMode, subscribePreviewMode } from '../api'
 
 function formatDate(iso) {
   if (!iso) return ''
@@ -83,8 +84,10 @@ export default function IntrospectionPage() {
   const [regenerating, setRegenerating] = useState(false)
   const [error, setError] = useState(null)
   const [successMessage, setSuccessMessage] = useState(null)
+  const [previewMode, setPreviewMode] = useState(() => isPreviewMode())
 
   useEffect(() => {
+    const unsubscribe = subscribePreviewMode(setPreviewMode)
     Promise.all([api.getProfile(), api.getIntrospection()])
       .then(([p, i]) => {
         setProfile(p ?? {})
@@ -95,6 +98,7 @@ export default function IntrospectionPage() {
         setError('Could not load introspection. Is the backend running?')
       })
       .finally(() => setLoading(false))
+    return unsubscribe
   }, [])
 
   const handleRegenerate = async () => {
@@ -105,7 +109,11 @@ export default function IntrospectionPage() {
     try {
       const fresh = await api.createIntrospection()
       setIntrospection(fresh)
-      setSuccessMessage('Your self-portrait has been successfully regenerated and updated!')
+      setSuccessMessage(
+        isPreviewMode()
+          ? 'Preview self-portrait refreshed from your local browser sessions.'
+          : 'Your self-portrait has been successfully regenerated and updated!'
+      )
       setTimeout(() => setSuccessMessage(null), 6000)
     } catch (e) {
       console.error('Failed to regenerate introspection:', e)
@@ -133,6 +141,7 @@ export default function IntrospectionPage() {
   return (
     <div className="bg-surface-container-low text-on-surface min-h-screen flex flex-col">
       <main className="flex-grow pt-24 pb-12 px-6 md:px-12 max-w-7xl mx-auto w-full">
+        {previewMode && <PreviewBanner className="mb-6" />}
         <header className="mb-8 md:mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div>
             <h1 className="text-4xl md:text-5xl font-extrabold text-primary tracking-tight mb-2">

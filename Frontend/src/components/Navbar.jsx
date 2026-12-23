@@ -6,7 +6,7 @@ export default function Navbar() {
       <div className="grid grid-cols-3 items-center px-8 h-16 max-w-7xl mx-auto">
         <NavLink to="/" className="flex items-center gap-2 text-2xl font-bold text-primary font-headline tracking-tight justify-self-start">
           <img src="/ollie-icon.png" alt="Ollie" className="h-12 w-12 object-contain" />
-          Innerlooop
+          Innerloops
         </NavLink>
 
         <div className="hidden md:flex items-center space-x-8 font-headline font-semibold tracking-tight justify-self-center">

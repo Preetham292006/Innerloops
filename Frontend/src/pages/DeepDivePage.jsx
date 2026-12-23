@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import Markdown from 'react-markdown'
-import { api, classifyRequestError } from '../api'
+import PreviewBanner from '../components/PreviewBanner'
+import { api, classifyRequestError, isPreviewMode, subscribePreviewMode } from '../api'
 
 function formatSessionLabel(index, total) {
   if (index === 0) return 'LATEST'
@@ -31,6 +32,7 @@ export default function DeepDivePage() {
   const [loading, setLoading] = useState(false)
   const [olliePendingSession, setOlliePendingSession] = useState(null)
   const [error, setError] = useState(null)
+  const [previewMode, setPreviewMode] = useState(() => isPreviewMode())
   const [imageFile, setImageFile] = useState(null)   // File object for preview URL
   const [imageB64, setImageB64] = useState(null)     // base64 string for sending
   const [isDragging, setIsDragging] = useState(false)
@@ -40,6 +42,8 @@ export default function DeepDivePage() {
   const didInitRef = useRef(false)
 
   const isSessionEnded = endedSessions.has(activeSessionId)
+
+  useEffect(() => subscribePreviewMode(setPreviewMode), [])
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -196,6 +200,7 @@ export default function DeepDivePage() {
     try {
       const reply = await api.sendMessage(sendToSession, text, imageB64)
       setMessages((prev) => [...prev, { id: Date.now() + 1, ...reply }])
+      await loadSessions()
     } catch (e) {
       setError(classifyRequestError(e, 'Ollie is offline — please check Ollama and the backend.'))
       setMessages((prev) => prev.filter((m) => m.id !== userMsg.id))
@@ -267,8 +272,11 @@ export default function DeepDivePage() {
           <h1 className="font-headline font-bold text-on-surface">Deep Dive Session</h1>
         </div>
 
+        {/* Preview mode banner */}
+        {previewMode && <PreviewBanner className="mx-6 mt-4" />}
+
         {/* Error banner */}
-        {error && (
+        {error && !previewMode && (
           <div className="mx-6 mt-4 px-4 py-3 bg-error-container text-on-error-container rounded-xl text-sm flex items-center gap-2">
             <span className="material-symbols-outlined text-base">warning</span>
             {error}
@@ -439,7 +447,7 @@ export default function DeepDivePage() {
             </div>
           </div>
           <p className="text-center text-[10px] text-outline/30 mt-4">
-            Innerlooop • Mindful Reflection Space
+            Innerloops • Mindful Reflection Space
           </p>
         </div>
       </section>

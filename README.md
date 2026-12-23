@@ -4,9 +4,32 @@
 
 A privacy-first, local AI conversational journaling app powered by Ollama, Gemma 4, and FAISS semantic memory — featuring **Ollie the Otter**, persistent personal entity memory, and longitudinal introspection.
 
-**Live Demo:** [https://innerloops.vercel.app](https://innerloops.vercel.app) *(Frontend UI hosted on Vercel; AI chat, memory, and introspection require the local FastAPI + Ollama backend.)*
+**Live Demo:** [https://innerloops.vercel.app](https://innerloops.vercel.app)
 
 > Everything stays on your device. No cloud APIs, no external databases, no telemetry.
+
+---
+
+## Live Preview Mode vs. Local Full Stack
+
+The hosted Vercel demo runs in **Live Preview Mode** because Ollama and Gemma 4 are intentionally kept local on the user's device for privacy and zero-cost inference. Preview Mode uses `localStorage` so you can still start new conversations, chat with Ollie, browse **Past Conversations**, and explore **Introspection** without running a backend.
+
+To run the **full local AI stack** (FastAPI + Ollama + Gemma 4 + FAISS memory):
+
+```powershell
+# 1. Pull local models
+ollama pull gemma4
+ollama pull nomic-embed-text-v2-moe
+
+# 2. Start FastAPI backend (port 8000)
+cd Backend
+.\venv\Scripts\Activate.ps1
+python -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload
+
+# 3. Start Vite frontend (port 5173, in a second terminal)
+cd Frontend
+npm run dev
+```
 
 ---
 
