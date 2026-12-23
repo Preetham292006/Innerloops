@@ -4,7 +4,7 @@
 
 A privacy-first, local AI conversational journaling app powered by Ollama, Gemma 4, and FAISS semantic memory — featuring **Ollie the Otter**, persistent personal entity memory, and longitudinal introspection.
 
-**Live Demo:** PENDING_VERCEL_URL *(Frontend UI hosted on Vercel; AI chat, memory, and introspection require the local FastAPI + Ollama backend.)*
+**Live Demo:** [https://innerloops.vercel.app](https://innerloops.vercel.app) *(Frontend UI hosted on Vercel; AI chat, memory, and introspection require the local FastAPI + Ollama backend.)*
 
 > Everything stays on your device. No cloud APIs, no external databases, no telemetry.
 
